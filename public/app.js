@@ -12,6 +12,8 @@ async function loadPatients() {
     el.innerHTML = '<p style="color:#999; padding:1rem">No patients yet. Add one above!</p>';
     return;
   }
+  // TODO: Add a delete button for each patient (hint: add a <button> inside the template below
+  // that calls DELETE /api/patients/${p.id} and then reloads the list)
   el.innerHTML = data.patients.map(p => `
     <div class="patient">
       <strong>${p.name}</strong> (Age: ${p.age})
@@ -24,6 +26,7 @@ async function loadPatients() {
 
 document.getElementById('form').onsubmit = async (e) => {
   e.preventDefault();
+  // TODO: Add client-side validation before sending the POST request
   await fetch(`${API}/api/patients`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

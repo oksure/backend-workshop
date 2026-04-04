@@ -6,7 +6,7 @@ app = FastAPI(docs_url="/api/docs", openapi_url="/api/openapi.json")
 
 app.add_middleware(
   CORSMiddleware,
-  allow_origins=["*"],
+  allow_origins=["*"],  # TODO: Restrict allow_origins to your Vercel domain instead of "*"
   allow_methods=["*"],
   allow_headers=["*"],
 )
@@ -17,6 +17,7 @@ class Patient(BaseModel):
   age: int
   department: str
   notes: str = ""
+  # TODO: Add a field for 'diagnosis' with a default value
 
 
 patients_db: list[dict] = []
@@ -53,3 +54,6 @@ def delete_patient(patient_id: int):
   if len(patients_db) == before:
     raise HTTPException(status_code=404, detail="Patient not found")
   return {"message": f"Patient {patient_id} deleted"}
+
+
+# TODO: Add a PUT endpoint using a PatientUpdate model (partial updates)
